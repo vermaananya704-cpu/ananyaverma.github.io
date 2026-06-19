@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech / Art / Taste — SEO content engine</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --navy: #0A2A5E;
+    --navy-deep: #061A3D;
+    --navy-tint: #E6EDF7;
+    --yellow: #F2C12E;
+    --yellow-deep: #C99A00;
+    --yellow-tint: #FDF3D6;
+    --paper: #FAF8F3;
+    --ink: #14213D;
+    --ink-soft: #4A5470;
+    --line: rgba(10,42,94,0.14);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 72px 0 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    background: var(--yellow);
+    border-radius: 50%;
+    opacity: 0.9;
+  }
+
+  header::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    width: 220px;
+    height: 220px;
+    border: 2px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin: 0 0 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 42px;
+    line-height: 1.12;
+    margin: 0 0 18px;
+    max-width: 480px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .dek {
+    font-size: 17px;
+    color: rgba(255,255,255,0.82);
+    max-width: 440px;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- Body sections ---------- */
+  main { padding: 56px 0 40px; }
+
+  section { margin-bottom: 56px; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--yellow-deep);
+    margin: 0 0 10px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 26px;
+    margin: 0 0 16px;
+    color: var(--navy-deep);
+  }
+
+  p { font-size: 16px; color: var(--ink); margin: 0 0 16px; }
+  p.lede { font-size: 18px; color: var(--ink-soft); }
+
+  /* ---------- Diagram card ---------- */
+  .diagram-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 12px;
+  }
+
+  .diagram-card svg { width: 100%; height: auto; display: block; }
+  .diagram-caption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+    margin: 14px 0 0;
+  }
+
+  /* ---------- Step list ---------- */
+  .steps { display: flex; flex-direction: column; gap: 14px; margin: 28px 0; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 16px;
+    align-items: start;
+    border-left: 3px solid var(--navy);
+    padding-left: 18px;
+  }
+
+  .step.accent { border-left-color: var(--yellow-deep); }
+
+  .step-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--navy);
+  }
+
+  .step.accent .step-num { color: var(--yellow-deep); }
+
+  .step-title {
+    font-weight: 600;
+    font-size: 16px;
+    margin: 0 0 4px;
+    color: var(--navy-deep);
+  }
+
+  .step-desc { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
+
+  /* ---------- Prompt cards ---------- */
+  .prompt-card {
+    background: var(--navy);
+    color: white;
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+    position: relative;
+  }
+
+  .prompt-card .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--yellow);
+    color: var(--navy-deep);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  .prompt-card h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 19px;
+    margin: 0 0 14px;
+    color: white;
+  }
+
+  .prompt-body {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.92);
+    white-space: pre-wrap;
+    margin: 0;
+  }
+
+  .placeholder { color: var(--yellow); }
+
+  /* ---------- Sheet table ---------- */
+  .sheet-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 0 0 8px;
+  }
+
+  .sheet-table th {
+    background: var(--navy-tint);
+    color: var(--navy-deep);
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+  }
+
+  .sheet-table td {
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+
+  .table-caption {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin: 0 0 24px;
+  }
+
+  /* ---------- Callout ---------- */
+  .callout {
+    background: var(--yellow-tint);
+    border: 1px solid var(--yellow);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin: 24px 0;
+  }
+
+  .callout .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--yellow-deep);
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+
+  .callout p { margin: 0; color: #5C4500; font-size: 15px; }
+
+  /* ---------- Source list ---------- */
+  ul.source-list { padding-left: 0; list-style: none; margin: 0 0 24px; }
+  ul.source-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    display: flex;
+    gap: 12px;
+  }
+  ul.source-list li:last-child { border-bottom: none; }
+  ul.source-list .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--yellow-deep);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 0 56px;
+    text-align: center;
+  }
+
+  footer p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 32px; }
+    header { padding: 56px 0 44px; }
+    .wrap { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">AI workflow case study</p>
+    <h1>An SEO engine for the Tech / Art / taste beat</h1>
+    <p class="dek">A weekly research pipeline that finds content gaps with genuine editorial point of view — not just generic keyword coverage.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <p class="lede">Most SEO workflows optimize for coverage: find a keyword, write something that ranks for it. This one is built for a publication where coverage isn't the point — taste is. It filters trending Tech and design topics down to the ones worth having an opinion about, then hands writers a shortlist with an actual angle attached.</p>
+  </section>
+
+  <section>
+    <p class="section-label">The pipeline</p>
+    <div class="diagram-card">
+      <svg viewBox="0 0 680 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of the six-step weekly SEO workflow">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#0A2A5E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <text x="40" y="30" font-size="12" fill="#0A2A5E" font-family="Inter, sans-serif">Runs every week</text>
+
+        <g>
+          <rect x="40" y="44" width="280" height="56" rx="8" fill="#E6EDF7" stroke="#0A2A5E" stroke-width="0.5"/>
+          <text x="180" y="64" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0A2A5E" font-family="Inter, sans-serif">1. Scan the culture radar</text>
+          <text x="180" y="82" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0A2A5E" font-family="Inter, sans-serif">Design blogs, Tech news, taste-maker takes</text>
+        </g>
+
+        <g>
+          <rect x="360" y="44" width="280" height="56" rx="8" fill="#E6EDF7" stroke="#0A2A5E" stroke-width="0.5"/>
+          <text x="500" y="64" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0A2A5E" font-family="Inter, sans-serif">Sources</text>
+          <text x="500" y="82" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0A2A5E" font-family="Inter, sans-serif">Trends, design press, AI tool launches</text>
+        </g>
+
+        <line x1="320" y1="72" x2="358" y2="72" stroke="#0A2A5E" stroke-width="1.5" marker-end="url(#arrow)" fill="none"/>
+        <line x1="180" y1="100" x2="180" y2="150" stroke="#0A2A5E" stroke-width="1.5" marker-end="url(#arrow)" fill="none"/>
+
+        <g>
+          <rect x="40" y="150" width="600" height="56" rx="8" fill="#FDF3D6" stroke="#C99A00" stroke-width="0.5"/>
+          <text x="340" y="170" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#5C4500" font-family="Inter, sans-serif">2. AI filters for our niche</text>
+          <text x="340" y="188" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5C4500" font-family="Inter, sans-serif">Keeps what fits Tech, Art, and taste, drops the rest</text>
+        </g>
+
+        <line x1="340" y1="206" x2="340" y2="256" stroke="#0A2A5E" stroke-width="1.5" marker-end="url(#arrow)" fill="none"/>
+
+        <g>
+          <rect x="40" y="256" width="600" height="56" rx="8" fill="#E6EDF7" stroke="#0A2A5E" stroke-width="0.5"/>
+          <text x="340" y="276" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0A2A5E" font-family="Inter, sans-serif">3. Logged to the topic tracker</text>
+          <text x="340" y="294" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0A2A5E" font-family="Inter, sans-serif">A running list, tagged Tech, Art, or taste</text>
+        </g>
+
+        <line x1="340" y1="312" x2="340" y2="362" stroke="#0A2A5E" stroke-width="1.5" marker-end="url(#arrow)" fill="none"/>
+
+        <g>
+          <rect x="40" y="362" width="600" height="56" rx="8" fill="#FDF3D6" stroke="#C99A00" stroke-width="0.5"/>
+          <text x="340" y="382" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#5C4500" font-family="Inter, sans-serif">4. AI builds the topic shortlist</text>
+          <text x="340" y="400" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5C4500" font-family="Inter, sans-serif">Angles that mix substance with strong taste</text>
+        </g>
+
+        <line x1="340" y1="418" x2="340" y2="468" stroke="#0A2A5E" stroke-width="1.5" marker-end="url(#arrow)" fill="none"/>
+
+        <g>
+          <rect x="40" y="468" width="600" height="56" rx="8" fill="#0A2A5E" stroke="#0A2A5E" stroke-width="0.5"/>
+          <text x="340" y="488" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#FDF3D6" font-family="Inter, sans-serif">5. Sent to the editorial team</text>
+          <text x="340" y="506" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#E6EDF7" font-family="Inter, sans-serif">Slack or email, ready for next week's calendar</text>
+        </g>
+
+        <line x1="340" y1="524" x2="340" y2="574" stroke="#0A2A5E" stroke-width="1.5" marker-end="url(#arrow)" fill="none"/>
+
+        <g>
+          <rect x="40" y="574" width="600" height="56" rx="8" fill="#E6EDF7" stroke="#0A2A5E" stroke-width="0.5"/>
+          <text x="340" y="594" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0A2A5E" font-family="Inter, sans-serif">6. See what actually resonated</text>
+          <text x="340" y="612" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0A2A5E" font-family="Inter, sans-serif">Which angles ranked, which fell flat</text>
+        </g>
+
+        <line x1="340" y1="640" x2="340" y2="656" stroke="#0A2A5E" stroke-width="0.5" stroke-dasharray="3 3" fill="none"/>
+        <text x="340" y="671" text-anchor="middle" font-size="12" fill="#0A2A5E" font-family="Inter, sans-serif">↻ repeats every week, taste for the niche sharpens over time</text>
+      </svg>
+    </div>
+    <p class="diagram-caption">six steps, looped weekly</p>
+  </section>
+
+  <section>
+    <p class="section-label">Why it's tuned, not generic</p>
+    <h2>The filter is the whole point</h2>
+    <p>A standard SEO workflow chases anything trending. This one is built to say no more often than yes. The engine itself — find gaps, summarize, shortlist, publish, check results — is the same shape any SEO workflow takes. What's specific to this beat is a filtering step that keeps only the topics with room for an actual point of view, and an editorial tone in the final shortlist that rewards opinion over coverage.</p>
+  </section>
+
+  <section>
+    <p class="section-label">Step 1 — sources</p>
+    <h2>What the radar watches</h2>
+    <ul class="source-list">
+      <li><span class="dot"></span>Design and culture press — sites that cover aesthetics, not just specs</li>
+      <li><span class="dot"></span>Tech product launches with a design or creative angle</li>
+      <li><span class="dot"></span>Google Trends, filtered to design, Art, and consumer Tech terms</li>
+      <li><span class="dot"></span>Reddit and forum threads in design and Tech-enthusiast communities, useful for catching taste debates early</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="section-label">Step 2 — the niche filter</p>
+    <h2>Keeping only what fits the lane</h2>
+    <p>This is the prompt that does the real work. It takes a pile of trending topics and cuts it down to the ones with genuine Tech/Art/taste overlap, rejecting anything that's just generic news with no real point of view available.</p>
+    <div class="prompt-card">
+      <span class="tag">Prompt · niche filter</span>
+      <h3>Spot the genuine overlaps</h3>
+      <pre class="prompt-body">You're helping with content research for a publication that covers the
+overlap between technology, Art/design, and taste — the kind of writing
+that has a point of view, not just specs or news.
+
+Below is a list of trending search terms, headlines, or discussion topics.
+
+For each one, decide:
+1. Does this genuinely fit a Tech/Art/taste angle, or is it just generic
+   tech news or generic art news with no real overlap? (yes/no)
+2. If yes, what's the actual interesting angle — what would make someone
+   with strong taste want to read this, not just someone who wants specs
+3. Skip anything that's pure product spec talk or pure art-history trivia
+   with no current cultural relevance
+
+Only keep the genuine fits. Be picky — half of these will probably get cut.
+
+Trending topics:
+<span class="placeholder">{{insert trend/headline data here}}</span></pre>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Step 3 — the tracker</p>
+    <h2>One running sheet</h2>
+    <p>Every gap that survives the filter gets logged. The sheet builds week over week, so the shortlist step always has recent history to pull from.</p>
+    <table class="sheet-table">
+      <tr><th>Date found</th><th>Topic</th><th>Angle (overlap)</th><th>Why it fits</th><th>Status</th></tr>
+      <tr><td>—</td><td>—</td><td>—</td><td>—</td><td>new / assigned / published</td></tr>
+    </table>
+    <p class="table-caption">Columns for the shared topic tracker</p>
+  </section>
+
+  <section>
+    <p class="section-label">Step 4 — the shortlist</p>
+    <h2>Turning gaps into assignments</h2>
+    <p>Once a week, this prompt runs over everything sitting in the tracker and picks the strongest few — prioritizing topics that can carry a real opinion, not just ones that are technically on-trend.</p>
+    <div class="prompt-card">
+      <span class="tag">Prompt · editorial shortlist</span>
+      <h3>Pick the topics worth a strong take</h3>
+      <pre class="prompt-body">You're helping an editor plan next week's content for a Tech/Art/taste
+publication. Below is a list of topics that fit our lane, gathered over
+the past couple weeks.
+
+Pick the 3-5 strongest ones and for each, write:
+1. A working title with some personality, not a generic headline
+2. The actual take or opinion the piece should stake out, in one sentence
+3. What would make this piece distinct from how a generic tech blog or
+   generic art blog would cover the same topic
+
+Prioritize topics with room for a strong opinion over ones that are just
+"informative." If something feels safe and forgettable, skip it even if
+it's trending.
+
+This week's fitting topics:
+<span class="placeholder">{{insert tracker rows tagged 'fits' here}}</span></pre>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Step 5 &amp; 6 — delivery and feedback</p>
+    <h2>Ship it, then learn from it</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">5</span>
+        <div>
+          <p class="step-title">Delivered to the editorial team</p>
+          <p class="step-desc">The shortlist drops into Slack or email automatically — no new tool for writers to check, it shows up where they already are.</p>
+        </div>
+      </div>
+      <div class="step accent">
+        <span class="step-num">6</span>
+        <div>
+          <p class="step-title">Check what actually resonated</p>
+          <p class="step-desc">Four to six weeks after publishing, see which angles ranked or got read, and log the result back into the tracker.</p>
+        </div>
+      </div>
+    </div>
+    <div class="callout">
+      <p class="label">The step people skip</p>
+      <p>Feeding results back in is what turns this from "AI guesses at topics" into a system that gets sharper about this specific audience over time. Skip it, and the shortlist quality plateaus.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>AI workflow design — research, strategy &amp; automation</p>
+  </div>
+</footer>
+
+</body>
+</html>
